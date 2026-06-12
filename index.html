@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Binding of Isaac: Repentance — Полный гид по дополнению</title>
+    <!-- Google Fonts для атмосферного шрифта -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Creepster&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0c12, #030507);
+            font-family: 'Inter', sans-serif;
+            color: #f2ede4;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1a1c;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b34e3a;
+            border-radius: 10px;
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+        }
+
+        /* хедер */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            border-bottom: 2px solid rgba(190, 70, 50, 0.5);
+            padding-bottom: 2rem;
+        }
+        .hero h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 4rem;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #f5cba0, #dc7a4c, #a1331a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+        .hero .sub {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #d9c8b2;
+            background: rgba(0,0,0,0.55);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        .hero-badge {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #2c2320;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-left: 3px solid #cf6f4a;
+        }
+
+        /* секции */
+        section {
+            background: rgba(10, 8, 12, 0.65);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(200, 100, 70, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: transform 0.2s ease;
+        }
+        section:hover {
+            border-color: rgba(207, 111, 74, 0.6);
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            background: linear-gradient(120deg, #f3cf9a, #e28b5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 5px solid #c96f48;
+            padding-left: 1rem;
+        }
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #f0bc8c;
+            margin: 1rem 0 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+            font-weight: 400;
+            color: #ece3d8;
+        }
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .feature-card {
+            background: #181418b3;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border-bottom: 3px solid #b45a3e;
+            transition: all 0.2s;
+        }
+        .feature-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #f8c296;
+        }
+        .feature-card p {
+            font-size: 0.95rem;
+        }
+        .item-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .item-list li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .item-list li::before {
+            content: "✦";
+            color: #d97a54;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .boss-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .boss-tag {
+            background: #211b1e;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #ad5c3f;
+            box-shadow: 0 2px 5px black;
+        }
+        .alt-path {
+            background: #2c1a1ad9;
+            margin-top: 1rem;
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+            border-left: 6px solid #f1a36b;
+        }
+        .quote {
+            font-style: italic;
+            text-align: center;
+            font-size: 1.1rem;
+            background: #0f0b0e;
+            padding: 1rem;
+            border-radius: 2rem;
+            margin-top: 1.5rem;
+            color: #eeddbb;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            font-size: 0.8rem;
+            border-top: 1px dashed #734c3a;
+            color: #b7a58f;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            section {
+                padding: 1.2rem;
+            }
+        }
+        .button-isaac {
+            display: inline-block;
+            background: #5f2e1e;
+            color: #ffdfb3;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+            border: 1px solid #c77e5a;
+        }
+        .button-isaac:hover {
+            background: #87442e;
+            color: white;
+            border-color: #e79f78;
+        }
+        hr {
+            border-color: #653c2c;
+            margin: 0.8rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>The Binding of Isaac:<br> Repentance</h1>
+        <div class="sub">Финальное перерождение — последнее путешествие в подвал слёз и тайн</div>
+        <div class="hero-badge">
+            <span class="badge">⭐ 94% положительных отзывов (Steam)</span>
+            <span class="badge">🔥 500+ предметов</span>
+            <span class="badge">🎮 34 достижения</span>
+        </div>
+    </div>
+
+    <section>
+        <h2>📖 О чём дополнение</h2>
+        <p><strong>The Binding of Isaac: Repentance</strong> — это финальное и самое масштабное дополнение к культовому роглайку Эдмунда Макмиллена. Оно полностью перерабатывает и расширяет игру, объединяя контент легендарного мода <strong>Antibirth</strong> с новыми уровнями, боссами, предметами и двумя альтернативными путями. Репентанс не просто добавляет новинки — он меняет баланс, добавляет альтернативные версии этажей («Кошмарные» пути) и переписывает финал, открывая истинную концовку. Готовьтесь к испытанию, которое перевернёт представление о возможностях игры.</p>
+        <p>Сюжетно Isaac углубляется в свои травмы, сталкиваясь с новыми формами вины, страха и саморазрушения, но также получает шанс на своего рода... искупление. Репентанс — это боль, слёзы, но и невероятный восторг от каждой победы.</p>
+        <div class="quote">«Иногда, чтобы обрести покой, нужно пройти сквозь самый кромешный ад.»</div>
+    </section>
+
+    <section>
+        <h2>✨ Ключевые особенности Repentance</h2>
+        <div class="grid-2cols">
+            <div class="feature-card">
+                <h4>🧬 Альтернативные пути</h4>
+                <p>Два новых полноценных маршрута: <strong>Downpour / Dross</strong> и <strong>Mines / Ashpit</strong>, а также зловещий <strong>Mausoleum / Gehenna</strong>. Бонусом — финальный уровень <strong>Home</strong> и истинный босс <strong>«Зверь»</strong>.</p>
+            </div>
+            <div class="feature-card">
+                <h4>📦 130+ новых предметов</h4>
+                <p>Более 130 уникальных предметов, включая синергии, которые полностью меняют геймплей. Твин (Twisted Pair), Слёзы Христа, Книга Виртуоза — лишь малая часть.</p>
+            </div>
+            <div class="feature-card">
+                <h4>👾 Новые монстры и боссы</h4>
+                <p>Более 100 врагов, 25+ боссов включая "Ворона?", "Искупителя", "The Heretic", "Rotgut" и эпичный финал с "The Beast" и Утробным Легионом.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🔄 Переработанный баланс</h4>
+                <p>Сотни старых предметов получили переработку, улучшены слабые предметы, добавлены новые механики, например, «Pills» стали честнее, а многие неэффективные активки теперь невероятно сильны.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🧩 Новые персонажи и вариации</h4>
+                <p>Бетани (Bethany) с механикой душ-сердец и книгой, Яков & Исав (два в одном), а также <strong>«Сломанные»</strong> версии каждого оригинального персонажа (Tainted), с уникальными механиками и вызовами.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🏆 Кошмарный режим и достижения</h4>
+                <p>Ультра-сложный режим «Покаяние», более 100 новых достижений, секретные разблокировки, тайные комнаты и альтернативные финалы, которые заставят плакать вместе с Айзеком (от счастья).</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>🧸 Персонажи & их «Осквернённые» версии</h2>
+        <p>Repentance добавляет 2 обычных персонажа и 12 «испорченных» (Tainted), которые доступны после определённых условий. Каждый Tainted персонаж — это абсолютно новый стиль игры!</p>
+        <div class="grid-2cols" style="margin-top: 0.5rem;">
+            <div class="feature-card">
+                <h4>✨ Бетани (Bethany)</h4>
+                <p>Вместо красных сердец использует «души», а её активный предмет «Книга Добродетели» создаёт орбитальных духов, усиливающих слёзы. Каждое использование книги даёт новых виспов.</p>
+            </div>
+            <div class="feature-card">
+                <h4>⚔️ Яков и Исав (Jacob & Esau)</h4>
+                <p>Два персонажа управляются одновременно! Нужно следить за их здоровьем и предметами по отдельности — тактический хаос и двойная сила.</p>
+            </div>
+            <div class="feature-card">
+                <h4>😈 Tainted Judas (Чёрный Иуда)</h4>
+                <p>Превращается в «Тёмную тень» — неуязвимую форму с огромным уроном, но без возможности стрелять, атакует касанием в стиле The Forgotten.</p>
+            </div>
+            <div class="feature-card">
+                <h4>💀 Tainted Isaac</h4>
+                <p>Может носить только 8 активных предметов одновременно, но каждый предмет появляется в двойном выборе — замена старым предметам, стратегическое управление инвентарём.</p>
+            </div>
+        </div>
+        <div class="alt-path">
+            <strong>💡 Совет:</strong> Каждый Tainted персонаж имеет собственную механику, достижения и финальный предмет разблокировки. Попробуйте завершить игру за всех — это вызов на сотни часов!
+        </div>
+    </section>
+
+    <section>
+        <h2>🌑 Альтернативные этажи и истинный финал</h2>
+        <p>Самые интересные изменения — в альтернативной прогрессии. После первых этажей (Basement) вы можете выбрать ворота в <strong>Downpour</strong> (водянистый кошмар), затем <strong>Mines</strong> (шахты с разрушаемыми стенами и вагонетками) и <strong>Mausoleum</strong> (кладбищенский комплекс с телепортами). Именно там лежит ключ к финальному этажу — <strong>Home</strong> (Дом), где разворачивается финальная битва с Бестией и папами прошлого.</p>
+        <div class="boss-grid">
+            <span class="boss-tag">💧 The Rainmaker</span>
+            <span class="boss-tag">⛏️ The Scourge</span>
+            <span class="boss-tag">🕯️ The Siren</span>
+            <span class="boss-tag">🐛 The Rotgut</span>
+            <span class="boss-tag">👑 The Beast & The Witness</span>
+            <span class="boss-tag">😱 Mother (Корень всех бед)</span>
+        </div>
+        <p style="margin-top: 1rem;">Чтобы победить «Мать» (Mother), нужно собрать особые предметы "Knife Pieces" на альтернативных этажах. А финал «Дом» откроется после убийства Матери, давая доступ к секретным и мощным предметам.</p>
+    </section>
+
+    <section>
+        <h2>⚡ Механики и предметы, которые изменят игру</h2>
+        <div class="grid-2cols">
+            <div>
+                <h3>🩸 Синергии слёз</h3>
+                <ul class="item-list">
+                    <li>Реакция «Rock Bottom» — заморозка характеристик от пиков.</li>
+                    <li>«C Section» — слёзы в виде эмбрионов с огромным уроном.</li>
+                    <li>«Spirit Sword» — полноценный меч, режущий врагов.</li>
+                    <li>«The Stairway» — покупка предметов за монеты на любом этаже.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>📿 Новые активные предметы</h3>
+                <ul class="item-list">
+                    <li>«Book of Virtues» (стартовый у Бетани) — призыв душ-виспов.</li>
+                    <li>«Lemegeton» — случайный висп с активным предметом.</li>
+                    <li>«Glitched Crown» — ротация предметов для выбора.</li>
+                    <li>«Flip» — смена между двумя наборами предметов.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="alt-path" style="margin-top: 0.5rem;">
+            <strong>📌 Интересный факт:</strong> В Repentance более 720 предметов в общей сложности, включая старые. Количество комбинаций и билдов — практически бесконечно.
+        </div>
+    </section>
+
+    <section>
+        <h2>🎵 Атмосфера, графика и звук</h2>
+        <p>Repentance сохраняет уникальный стиль рисованной графики Эдмунда, но добавляет сотни новых анимаций, эффектов окружения и детализации. Альтернативные этажи выглядят особенно мрачно: размытые акварельные текстуры Downpour, индустриальный скрежет Mines, кроваво-католический эстетик Mausoleum. Композитор <strong>Ridiculon</strong> и приглашённые музыканты (включая треки из мода Antibirth) создали незабываемый саундтрек — от меланхоличных мелодий до агрессивного хора в битвах с финальными боссами.</p>
+        <p>Каждый шаг, плач Айзека и звуки монстров погружают в пугающую, но притягательную атмосферу детской травмы, растворённой в геймплейном совершенстве.</p>
+    </section>
+
+    <section>
+        <h2>⚙️ Системные требования и доступность</h2>
+        <p>Игра доступна на <strong>PC (Steam, GOG), Nintendo Switch, PlayStation 4/5, Xbox One/Series X|S</strong>. Repentance требует наличие базовой игры The Binding of Isaac: Rebirth и предыдущего DLC Afterbirth+.</p>
+        <div class="grid-2cols" style="margin-bottom: 0;">
+            <div>
+                <h4>🖥️ Минимальные</h4>
+                <ul class="item-list">
+                    <li>ОС: Windows 7/8.1/10 (64-bit)</li>
+                    <li>Процессор: Intel Core 2 Duo 2.4 GHz</li>
+                    <li>ОЗУ: 2 GB</li>
+                    <li>Видеокарта: Intel HD Graphics 4000</li>
+                    <li>Место: 2.5 GB + DLC</li>
+                </ul>
+            </div>
+            <div>
+                <h4>🎮 Рекомендуемые</h4>
+                <ul class="item-list">
+                    <li>ОС: Windows 10 (64-bit)</li>
+                    <li>Процессор: Intel i3 / AMD FX-8300</li>
+                    <li>ОЗУ: 4 GB</li>
+                    <li>Видеокарта: GeForce GTX 760 / Radeon HD 7870</li>
+                    <li>Геймпад полностью поддерживается</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>💬 Отзывы и сообщество</h2>
+        <p>Repentance получил признание как «образец того, как должны выходить роглайк-дополнения». Игроки хвалят глубину, переиграбельность, неожиданные открытия и челленджи, которые остаются справедливыми даже спустя 1000 часов. Активное сообщество на Reddit (r/bindingofisaac), вики с гайдами, моды и ежедневные забеги — всё это живёт и процветает.</p>
+        <div class="quote">«После Repentance я понял, что The Binding of Isaac — это не просто игра, а целая вселенная, полная мрачных загадок и бесконечного удовольствия.»<br>— Один из топ-обзоров в Steam</div>
+        <div style="text-align: center; margin-top: 1rem;">
+            <a href="#" class="button-isaac" onclick="alert('Спасибо за интерес к игре! Приобрести The Binding of Isaac: Repentance можно в цифровых магазинах. 🎮'); return false;">🕹️ Исследовать покаяние →</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Создано фанатами для фанатов The Binding of Isaac: Repentance. Все права на игру принадлежат Edmund McMillen, Nicalis и разработчикам Antibirth.<br>
+        Этот сайт — неофициальный гайд, посвящённый величайшему роглайк-шедевру. Проливайте слёзы, смейтесь над удачей и идите к финальному искуплению! 😢✨</p>
+        <p style="margin-top: 0.7rem;">Версия контента: Repentance v1.7.9b | Последнее обновление: 2026</p>
+    </footer>
+</div>
+
+<!-- небольшой интерактив с консолью (пасхалка) -->
+<script>
+    console.log("%c💧 THE BINDING OF ISAAC: REPENTANCE 💧", "color: #dc7a4c; font-size: 18px; font-weight: bold;");
+    console.log("%cПомните: даже самый сложный забег можно преодолеть с правильным билдом и упорством!", "color: #e8bd8a; font-size: 12px;");
+    document.querySelectorAll('.button-isaac').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // красивое всплывающее сообщение
+            let alertDiv = document.createElement('div');
+            alertDiv.innerText = '🎲 "Бог не покинул эту комнату... или покинул?" — The Binding of Isaac ждёт вас!';
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.bottom = '20px';
+            alertDiv.style.left = '20px';
+            alertDiv.style.backgroundColor = '#1f1a18';
+            alertDiv.style.color = '#ffd9b5';
+            alertDiv.style.padding = '12px 20px';
+            alertDiv.style.borderRadius = '28px';
+            alertDiv.style.fontWeight = 'bold';
+            alertDiv.style.borderLeft = '5px solid #c96f48';
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.fontSize = '14px';
+            alertDiv.style.boxShadow = '0 5px 15px black';
+            document.body.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3500);
+        });
+    });
+</script>
+</body>
+</html>
